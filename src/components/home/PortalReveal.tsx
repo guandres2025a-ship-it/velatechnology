@@ -23,7 +23,7 @@ export default function PortalReveal({ children }: PortalRevealProps) {
     const update = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const maxShift = Math.max(0, track.scrollWidth - track.clientWidth);
+        const maxShift = Math.max(0, track.scrollWidth - wrapper.clientWidth);
         const rect = wrapper.getBoundingClientRect();
         const travel = Math.max(1, wrapper.offsetHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, -rect.top / travel));
