@@ -71,9 +71,9 @@ export default function Home() {
           <div className="selected-work-heading">
             <div>
               <div className="section-kicker"><span>04</span> / TRABAJO EN ACCIÓN</div>
-              <h2>Selected<br /><em>universes.</em></h2>
+              <h2>Ideas en <em>movimiento.</em></h2>
             </div>
-            <p>Tres proyectos. Tres identidades. Una misma visión: convertir ideas en experiencias digitales con propósito.</p>
+            <p>Una selección de experiencias digitales creadas para conectar ideas con personas.</p>
           </div>
           <div className="selected-work-grid">
             <a className="work-card work-card--featured" href="https://velatechnology.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Explorar el portafolio de VELA Technology">

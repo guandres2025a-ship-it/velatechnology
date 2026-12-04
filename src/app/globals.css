@@ -2347,3 +2347,129 @@ body:has(.horizontal-experience){display:block!important}
     opacity: 1 !important;
   }
 }
+
+
+/* VELA / SELECTED WORK — compact editorial portfolio composition */
+.horizontal-panel.selected-work {
+  padding: 68px 0 30px;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 48% 55% at 78% 18%, rgba(105,82,164,.10), transparent 72%),
+    #090d19;
+}
+.horizontal-panel.selected-work .section-wrap {
+  width: 100%;
+  max-width: 1360px;
+}
+.horizontal-panel.selected-work .selected-work-heading {
+  align-items: end;
+  gap: 36px;
+  margin-bottom: 22px;
+}
+.horizontal-panel.selected-work .selected-work-heading h2 {
+  margin: 13px 0 0;
+  font-size: clamp(40px, 4.3vw, 58px);
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+.horizontal-panel.selected-work .selected-work-heading > p {
+  max-width: 330px;
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.horizontal-panel.selected-work .selected-work-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  align-items: stretch;
+}
+.horizontal-panel.selected-work .work-card {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: linear-gradient(150deg, rgba(21,23,42,.9), rgba(9,13,25,.98));
+}
+.horizontal-panel.selected-work .work-card-visual,
+.horizontal-panel.selected-work .work-card--featured .work-card-visual {
+  height: clamp(145px, 22vh, 205px);
+  min-height: 0;
+  flex: 0 0 auto;
+}
+.horizontal-panel.selected-work .work-visual-core {
+  width: 76px;
+  height: 76px;
+  font-size: 44px;
+}
+.horizontal-panel.selected-work .work-orbit--c { width: 240px; height: 150px; }
+.horizontal-panel.selected-work .work-art-frame {
+  width: 112px;
+  height: 112px;
+}
+.horizontal-panel.selected-work .work-card-info {
+  min-height: 116px;
+  padding: 14px 15px 15px;
+  align-items: center;
+  gap: 10px;
+}
+.horizontal-panel.selected-work .work-card-info h3 {
+  margin: 7px 0 5px;
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.15;
+}
+.horizontal-panel.selected-work .work-card-info p {
+  max-width: 290px;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.horizontal-panel.selected-work .work-category {
+  font-size: 7px;
+  letter-spacing: .12em;
+}
+.horizontal-panel.selected-work .work-card-arrow {
+  flex-basis: 30px;
+  width: 30px;
+  height: 30px;
+  font-size: 14px;
+}
+.horizontal-panel.selected-work .selected-work-foot {
+  margin-top: 17px;
+  padding-top: 11px;
+  font-size: 8px;
+}
+@media (max-height: 760px) and (min-width: 721px) {
+  .horizontal-panel.selected-work { padding-top: 58px; padding-bottom: 22px; }
+  .horizontal-panel.selected-work .selected-work-heading { margin-bottom: 16px; }
+  .horizontal-panel.selected-work .selected-work-heading h2 { font-size: clamp(38px, 4vw, 52px); }
+  .horizontal-panel.selected-work .work-card-visual,
+  .horizontal-panel.selected-work .work-card--featured .work-card-visual { height: 18vh; }
+  .horizontal-panel.selected-work .work-card-info { min-height: 106px; padding: 12px; }
+  .horizontal-panel.selected-work .selected-work-foot { margin-top: 12px; }
+}
+@media (max-width: 720px) {
+  .horizontal-panel.selected-work { padding: 82px 0 30px; }
+  .horizontal-panel.selected-work .selected-work-heading { margin-bottom: 18px; }
+  .horizontal-panel.selected-work .selected-work-heading h2 {
+    margin-top: 12px;
+    font-size: clamp(38px, 9vw, 50px);
+    line-height: 1;
+  }
+  .horizontal-panel.selected-work .selected-work-heading > p {
+    max-width: 420px;
+    margin-top: 10px;
+    font-size: 10px;
+    line-height: 1.55;
+  }
+  .horizontal-panel.selected-work .selected-work-grid { grid-template-columns: 1fr; gap: 9px; }
+  .horizontal-panel.selected-work .work-card { grid-template-columns: 31% 1fr; min-height: 104px; }
+  .horizontal-panel.selected-work .work-card-visual,
+  .horizontal-panel.selected-work .work-card--featured .work-card-visual {
+    height: 100%;
+    min-height: 104px;
+  }
+  .horizontal-panel.selected-work .work-card-info { min-height: 104px; padding: 10px 11px; }
+  .horizontal-panel.selected-work .work-card-info h3 { margin: 4px 0; font-size: 15px; }
+  .horizontal-panel.selected-work .work-card-info p { font-size: 9px; line-height: 1.45; }
+  .horizontal-panel.selected-work .work-category { font-size: 6px; }
+  .horizontal-panel.selected-work .work-card-arrow { flex-basis: 26px; width: 26px; height: 26px; }
+  .horizontal-panel.selected-work .selected-work-foot { margin-top: 12px; padding-top: 9px; font-size: 7px; }
+}
