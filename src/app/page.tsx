@@ -105,7 +105,7 @@ export default function Home() {
               </div>
             </a>
           </div>
-          <div className="selected-work-foot"><span>VELA TECHNOLOGY</span><span>IDEAS MADE DIGITAL <i>✳</i></span></div>
+          <div className="selected-work-foot"><span>VELA TECHNOLOGY</span><span className="selected-work-foot-right">IDEAS MADE DIGITAL <i>✳</i><span className="founder-signature"><b aria-hidden="true">V</b><span><small>UNA VISIÓN INDEPENDIENTE</small><strong>Fundador · VELA Technology</strong></span></span></span></div>
         </div>
       </section>
         <section className="home-contact home-contact--portal horizontal-panel" id="contacto">
