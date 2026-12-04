@@ -70,7 +70,7 @@ export default function Home() {
         <div className="section-wrap">
           <div className="selected-work-heading">
             <div>
-              <div className="section-kicker"><span>04</span> / TRABAJO EN ACCIÓN</div>
+              <div className="section-kicker"><span>03</span> / TRABAJO EN ACCIÓN</div>
               <h2>Ideas en <em>movimiento.</em></h2>
             </div>
             <p>Una selección de experiencias digitales creadas para conectar ideas con personas.</p>
@@ -117,10 +117,14 @@ export default function Home() {
           <div className="contact-star contact-star--one" />
           <div className="contact-star contact-star--two" />
           <div className="contact-star contact-star--three" />
+          <div className="contact-node contact-node--north" />
+          <div className="contact-node contact-node--east" />
+          <div className="contact-node contact-node--south" />
+          <div className="contact-node contact-node--west" />
           <div className="contact-monogram">V</div>
         </div>
         <div className="section-wrap contact-content">
-          <div className="section-kicker"><span>03</span> / EL SIGUIENTE PASO</div>
+          <div className="section-kicker"><span>04</span> / EL SIGUIENTE PASO</div>
           <div className="contact-overline">EVERYTHING STARTS WITH AN IDEA</div>
           <h2>El futuro no<br />se espera. <em>Se crea.</em></h2>
           <p>Tu próxima gran idea merece un universo de posibilidades. Conversemos y descubramos hasta dónde podemos llevarla.</p>
