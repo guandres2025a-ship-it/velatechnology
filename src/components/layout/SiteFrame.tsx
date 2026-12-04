@@ -1,11 +1,15 @@
 import Link from "next/link";
 import Navbar from "./Navbar";
+import HorizontalExperience from "./HorizontalExperience";
 
-export default function SiteFrame({ children }: { children: React.ReactNode }) {
-  return <>
-    <Navbar />
-    {children}
-    <footer className="site-footer site-footer--universe">
+type SiteFrameProps = {
+  children: React.ReactNode;
+  horizontal?: boolean;
+};
+
+export default function SiteFrame({ children, horizontal = false }: SiteFrameProps) {
+  const footer = (
+    <footer className={`site-footer site-footer--universe${horizontal ? " horizontal-footer-panel" : ""}`}>
       <div className="footer-main">
         <div className="footer-brand-column">
           <Link href="/" className="brand footer-brand">
@@ -31,8 +35,24 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} VELA Technologies. Todos los derechos reservados.</span>
         <span>DISEÑADO PARA LO QUE VIENE.</span>
-        <a href="#">VOLVER ARRIBA ↑</a>
+        <a href="#inicio">VOLVER AL INICIO ↑</a>
       </div>
     </footer>
-  </>;
+  );
+
+  if (horizontal) {
+    return (
+      <HorizontalExperience navigation={<Navbar />} footer={footer}>
+        {children}
+      </HorizontalExperience>
+    );
+  }
+
+  return (
+    <>
+      <Navbar />
+      {children}
+      {footer}
+    </>
+  );
 }
