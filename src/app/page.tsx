@@ -2,13 +2,15 @@ import SiteFrame from "../components/layout/SiteFrame";
 import VelaLivingHero from "../components/hero/VelaLivingHero";
 import PortalReveal from "../components/home/PortalReveal";
 
-
 export default function Home() {
-  return <SiteFrame>
-    <main className="vela-site">
+  return (
+    <SiteFrame horizontal>
+      <main className="vela-site horizontal-main">
+        <section className="horizontal-panel horizontal-panel--hero" id="inicio">
       <VelaLivingHero />
       <section className="proof-strip"><span className="proof-intro">UN UNIVERSO DE POSIBILIDADES</span><div><b>ESTRATEGIA</b><i /><b>SOFTWARE</b><i /><b>INTELIGENCIA ARTIFICIAL</b><i /><b>EXPERIENCIAS DIGITALES</b><i /><b>INNOVACIÓN</b></div></section>
-      <section className="home-intro home-intro--violet" id="explora-vela">
+      </section>
+        <section className="home-intro home-intro--violet horizontal-panel" id="explora-vela">
         <div className="section-wrap home-intro-inner">
           <div className="section-kicker"><span>01</span> / EXPLORA VELA</div>
           <div className="home-intro-grid">
@@ -30,7 +32,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="home-links home-portals">
+        <section className="home-links home-portals horizontal-panel">
         <div className="section-wrap">
           <div className="portals-heading">
             <div><div className="section-kicker"><span>02</span> / NAVEGA EL UNIVERSO</div><h2>Cuatro caminos.<br /><em>Una misma visión.</em></h2></div>
@@ -64,27 +66,7 @@ export default function Home() {
           </PortalReveal>
         </div>
       </section>
-      <section className="home-contact home-contact--portal" id="contacto">
-        <div className="contact-cosmos" aria-hidden="true">
-          <div className="contact-glow" />
-          <div className="contact-ring contact-ring--one" />
-          <div className="contact-ring contact-ring--two" />
-          <div className="contact-ring contact-ring--three" />
-          <div className="contact-star contact-star--one" />
-          <div className="contact-star contact-star--two" />
-          <div className="contact-star contact-star--three" />
-          <div className="contact-monogram">V</div>
-        </div>
-        <div className="section-wrap contact-content">
-          <div className="section-kicker"><span>03</span> / EL SIGUIENTE PASO</div>
-          <div className="contact-overline">EVERYTHING STARTS WITH AN IDEA</div>
-          <h2>El futuro no<br />se espera. <em>Se crea.</em></h2>
-          <p>Tu próxima gran idea merece un universo de posibilidades. Conversemos y descubramos hasta dónde podemos llevarla.</p>
-          <a className="contact-main-link" href="/contacto"><span>Hablemos de tu proyecto</span><i>↗</i></a>
-          <div className="contact-footnote"><span>ESTRATEGIA · DISEÑO · TECNOLOGÍA</span><span>LET’S BUILD WHAT’S NEXT.</span></div>
-        </div>
-      </section>
-      <section className="selected-work" id="proyectos-destacados">
+        <section className="selected-work horizontal-panel" id="proyectos-destacados">
         <div className="section-wrap">
           <div className="selected-work-heading">
             <div>
@@ -126,6 +108,27 @@ export default function Home() {
           <div className="selected-work-foot"><span>VELA TECHNOLOGY</span><span>IDEAS MADE DIGITAL <i>✳</i></span></div>
         </div>
       </section>
-    </main>
-  </SiteFrame>;
+        <section className="home-contact home-contact--portal horizontal-panel" id="contacto">
+        <div className="contact-cosmos" aria-hidden="true">
+          <div className="contact-glow" />
+          <div className="contact-ring contact-ring--one" />
+          <div className="contact-ring contact-ring--two" />
+          <div className="contact-ring contact-ring--three" />
+          <div className="contact-star contact-star--one" />
+          <div className="contact-star contact-star--two" />
+          <div className="contact-star contact-star--three" />
+          <div className="contact-monogram">V</div>
+        </div>
+        <div className="section-wrap contact-content">
+          <div className="section-kicker"><span>03</span> / EL SIGUIENTE PASO</div>
+          <div className="contact-overline">EVERYTHING STARTS WITH AN IDEA</div>
+          <h2>El futuro no<br />se espera. <em>Se crea.</em></h2>
+          <p>Tu próxima gran idea merece un universo de posibilidades. Conversemos y descubramos hasta dónde podemos llevarla.</p>
+          <a className="contact-main-link" href="/contacto"><span>Hablemos de tu proyecto</span><i>↗</i></a>
+          <div className="contact-footnote"><span>ESTRATEGIA · DISEÑO · TECNOLOGÍA</span><span>LET’S BUILD WHAT’S NEXT.</span></div>
+        </div>
+      </section>
+      </main>
+    </SiteFrame>
+  );
 }
