@@ -19,6 +19,52 @@ export default function HorizontalExperience({
     const viewport = viewportRef.current;
     if (!viewport) return;
 
+    const experience = viewport.closest(".horizontal-experience");
+    const panels = Array.from(
+      viewport.querySelectorAll<HTMLElement>(".horizontal-panel, .horizontal-footer-panel"),
+    );
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (experience && !reducedMotion && "IntersectionObserver" in window) {
+      experience.classList.add("motion-ready");
+      const panelObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const panel = entry.target as HTMLElement;
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.48) {
+              panels.forEach((item) => item.classList.toggle("is-active", item === panel));
+            }
+          }
+        },
+        { root: viewport, threshold: [0.25, 0.48, 0.68] },
+      );
+      panels.forEach((panel) => panelObserver.observe(panel));
+      if (panels.length) panels[0].classList.add("is-active");
+
+      // Keep the active panel in sync when the user drags the track or uses a trackpad.
+      const syncActivePanel = () => {
+        const center = viewport.scrollLeft + viewport.clientWidth / 2;
+        let nearest = panels[0];
+        let nearestDistance = Number.POSITIVE_INFINITY;
+        for (const panel of panels) {
+          const distance = Math.abs(panel.offsetLeft + panel.offsetWidth / 2 - center);
+          if (distance < nearestDistance) {
+            nearest = panel;
+            nearestDistance = distance;
+          }
+        }
+        if (nearest) panels.forEach((panel) => panel.classList.toggle("is-active", panel === nearest));
+      };
+      viewport.addEventListener("scroll", syncActivePanel, { passive: true });
+
+      // Clean up the observer and listener alongside the navigation handlers below.
+      experience.dataset.motionObserver = "ready";
+      experience.addEventListener("vela-motion-cleanup", () => {
+        panelObserver.disconnect();
+        viewport.removeEventListener("scroll", syncActivePanel);
+      }, { once: true });
+    }
+
     let wheelAccumulator = 0;
     let wheelLocked = false;
     let wheelUnlockTimer: ReturnType<typeof setTimeout> | undefined;
@@ -92,6 +138,7 @@ export default function HorizontalExperience({
     return () => {
       viewport.removeEventListener("wheel", handleWheel);
       viewport.removeEventListener("keydown", handleKeyDown);
+      experience?.dispatchEvent(new Event("vela-motion-cleanup"));
       if (wheelUnlockTimer) clearTimeout(wheelUnlockTimer);
     };
   }, []);
