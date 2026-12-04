@@ -24,7 +24,8 @@ export default function HorizontalExperience({
       if ((event.target as HTMLElement | null)?.closest("[data-native-scroll]")) return;
 
       event.preventDefault();
-      viewport.scrollBy({ left: event.deltaY, behavior: "auto" });
+      const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? viewport.clientWidth : 1;
+      viewport.scrollBy({ left: event.deltaY * unit, behavior: "auto" });
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
