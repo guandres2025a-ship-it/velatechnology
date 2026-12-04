@@ -2473,3 +2473,178 @@ body:has(.horizontal-experience){display:block!important}
   .horizontal-panel.selected-work .work-card-arrow { flex-basis: 26px; width: 26px; height: 26px; }
   .horizontal-panel.selected-work .selected-work-foot { margin-top: 12px; padding-top: 9px; font-size: 7px; }
 }
+
+
+/* VELA / CONTACT — convergence universe, compact viewport composition */
+.horizontal-panel.home-contact {
+  padding: 54px 0 34px;
+  background:
+    radial-gradient(ellipse 54% 68% at 50% 48%, rgba(92,75,151,.16), transparent 72%),
+    linear-gradient(180deg, #080d19 0%, #090d1a 52%, #070b14 100%);
+}
+.horizontal-panel.home-contact::before {
+  opacity: .09;
+  background-size: 156px 156px;
+}
+.horizontal-panel.home-contact .contact-content { width: 100%; }
+.horizontal-panel.home-contact .contact-overline {
+  margin-top: 26px;
+  color: #aaa0cc;
+  letter-spacing: .24em;
+}
+.horizontal-panel.home-contact h2 {
+  margin-top: 18px;
+  font-size: clamp(54px, 7.1vw, 94px);
+  line-height: .94;
+  letter-spacing: -.078em;
+}
+.horizontal-panel.home-contact .contact-content > p {
+  max-width: 490px;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #b5b2c8;
+}
+.horizontal-panel.home-contact .contact-main-link {
+  margin-top: 26px;
+  gap: 28px;
+  padding: 7px 7px 7px 22px;
+  background: rgba(165,143,224,.13);
+  border-color: rgba(207,190,255,.62);
+  box-shadow: 0 0 42px rgba(139,112,211,.16);
+  font-weight: 600;
+}
+.horizontal-panel.home-contact .contact-main-link i {
+  width: 40px;
+  height: 40px;
+  background: #d6c9fa;
+}
+.horizontal-panel.home-contact .contact-footnote {
+  margin-top: 44px;
+  padding-top: 13px;
+  color: #85829e;
+}
+.horizontal-panel.home-contact .contact-cosmos {
+  top: 47%;
+  width: min(690px, 82vw);
+}
+.horizontal-panel.home-contact .contact-glow {
+  inset: 27%;
+  background: radial-gradient(circle, rgba(139,116,211,.19), rgba(75,66,135,.055) 48%, transparent 72%);
+}
+.horizontal-panel.home-contact .contact-ring {
+  border-color: rgba(174,158,231,.105);
+}
+.horizontal-panel.home-contact .contact-ring--one {
+  border-color: rgba(203,187,255,.2);
+}
+.horizontal-panel.home-contact .contact-ring--two {
+  border-color: rgba(174,158,231,.09);
+}
+.horizontal-panel.home-contact .contact-ring--three {
+  border-color: rgba(174,158,231,.065);
+}
+.horizontal-panel.home-contact .contact-monogram {
+  color: rgba(194,177,248,.035);
+  font-size: clamp(200px, 29vw, 360px);
+}
+.contact-cosmos::before,
+.contact-cosmos::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54%;
+  height: 1px;
+  transform: translate(-50%,-50%) rotate(34deg);
+  background: linear-gradient(90deg, transparent, rgba(195,178,250,.2), transparent);
+}
+.contact-cosmos::after {
+  width: 48%;
+  transform: translate(-50%,-50%) rotate(-34deg);
+  opacity: .7;
+}
+.contact-node {
+  position: absolute;
+  z-index: 1;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e3d8ff;
+  box-shadow: 0 0 13px 3px rgba(184,159,255,.45);
+}
+.contact-node--north { top: 18%; left: 49.5%; }
+.contact-node--east { top: 49%; right: 17%; }
+.contact-node--south { bottom: 18%; left: 49.5%; }
+.contact-node--west { top: 49%; left: 17%; }
+.horizontal-panel.home-contact .contact-node {
+  animation: contact-node-breathe 5.5s ease-in-out infinite;
+}
+.contact-node--east { animation-delay: -1.3s !important; }
+.contact-node--south { animation-delay: -2.6s !important; }
+.contact-node--west { animation-delay: -3.9s !important; }
+@keyframes contact-node-breathe {
+  0%, 100% { opacity: .42; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+@media (max-height: 760px) and (min-width: 721px) {
+  .horizontal-panel.home-contact { padding: 34px 0 24px; }
+  .horizontal-panel.home-contact .contact-overline { margin-top: 17px; }
+  .horizontal-panel.home-contact h2 { margin-top: 12px; font-size: clamp(48px, 6vw, 76px); }
+  .horizontal-panel.home-contact .contact-content > p { margin-top: 14px; font-size: 12px; }
+  .horizontal-panel.home-contact .contact-main-link { margin-top: 18px; }
+  .horizontal-panel.home-contact .contact-footnote { margin-top: 28px; }
+  .horizontal-panel.home-contact .contact-cosmos { width: min(560px, 70vh); }
+}
+@media (max-height: 620px) and (min-width: 721px) {
+  .horizontal-panel.home-contact .contact-overline { margin-top: 12px; }
+  .horizontal-panel.home-contact h2 { font-size: 52px; }
+  .horizontal-panel.home-contact .contact-content > p { margin-top: 10px; line-height: 1.5; }
+  .horizontal-panel.home-contact .contact-main-link { margin-top: 13px; }
+  .horizontal-panel.home-contact .contact-footnote { margin-top: 18px; padding-top: 9px; }
+}
+@media (max-width: 720px) {
+  .horizontal-panel.home-contact {
+    min-height: 100svh;
+    padding: 76px 0 28px;
+  }
+  .horizontal-panel.home-contact .contact-content { padding-inline: 7%; }
+  .horizontal-panel.home-contact .contact-overline {
+    margin-top: 24px;
+    font-size: 7px;
+    letter-spacing: .19em;
+  }
+  .horizontal-panel.home-contact h2 {
+    margin-top: 17px;
+    font-size: clamp(48px, 11.5vw, 70px);
+    line-height: .96;
+  }
+  .horizontal-panel.home-contact .contact-content > p {
+    max-width: 350px;
+    margin-top: 17px;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .horizontal-panel.home-contact .contact-main-link {
+    margin-top: 23px;
+    gap: 20px;
+    font-size: 11px;
+  }
+  .horizontal-panel.home-contact .contact-main-link i { width: 36px; height: 36px; }
+  .horizontal-panel.home-contact .contact-footnote {
+    margin-top: 38px;
+    gap: 8px;
+    font-size: 6px;
+    letter-spacing: .08em;
+  }
+  .horizontal-panel.home-contact .contact-cosmos {
+    top: 46%;
+    width: min(590px, 112vw);
+  }
+  .horizontal-panel.home-contact .contact-monogram { font-size: 250px; }
+  .contact-node--east { right: 12%; }
+  .contact-node--west { left: 12%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .horizontal-panel.home-contact .contact-node { animation: none !important; }
+}
