@@ -19,7 +19,7 @@ export default function HorizontalExperience({
     const viewport = viewportRef.current;
     if (!viewport) return;
 
-    const experience = viewport.closest(".horizontal-experience");
+    const experience = viewport.closest<HTMLElement>(".horizontal-experience");
     const panels = Array.from(
       viewport.querySelectorAll<HTMLElement>(".horizontal-panel, .horizontal-footer-panel"),
     );
