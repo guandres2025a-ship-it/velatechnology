@@ -2203,3 +2203,147 @@ body:has(.horizontal-experience){display:block!important}
 @media(prefers-reduced-motion:reduce){
  .horizontal-viewport{scroll-behavior:auto}
 }
+
+
+/* VELA / MOTION SYSTEM — panel choreography + restrained ambient life */
+@keyframes vela-enter-up {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes vela-enter-soft {
+  from { opacity: 0; transform: translate3d(22px, 0, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes vela-float-gentle {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+@keyframes vela-orbit-drift {
+  from { transform: rotate(-28deg) scale(1); }
+  50% { transform: rotate(-24deg) scale(1.025); }
+  to { transform: rotate(-28deg) scale(1); }
+}
+@keyframes vela-work-orbit {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+@keyframes vela-line-glow {
+  0%, 100% { opacity: .28; }
+  50% { opacity: .72; }
+}
+
+/* Panel entrance is triggered only when a panel becomes the active snap destination. */
+.horizontal-experience.motion-ready .horizontal-panel > .section-wrap,
+.horizontal-experience.motion-ready .horizontal-panel > .contact-content,
+.horizontal-experience.motion-ready .horizontal-panel--hero .living-hero-content,
+.horizontal-experience.motion-ready .horizontal-footer-panel .footer-main,
+.horizontal-experience.motion-ready .horizontal-footer-panel .footer-bottom {
+  opacity: .78;
+  transition: opacity .7s ease;
+}
+.horizontal-experience.motion-ready .horizontal-panel.is-active > .section-wrap,
+.horizontal-experience.motion-ready .horizontal-panel.is-active > .contact-content,
+.horizontal-experience.motion-ready .horizontal-panel--hero.is-active .living-hero-content,
+.horizontal-experience.motion-ready .horizontal-footer-panel.is-active .footer-main,
+.horizontal-experience.motion-ready .horizontal-footer-panel.is-active .footer-bottom {
+  opacity: 1;
+}
+.horizontal-experience.motion-ready .horizontal-panel.is-active .section-kicker,
+.horizontal-experience.motion-ready .horizontal-panel.is-active h2,
+.horizontal-experience.motion-ready .horizontal-panel.is-active .portals-heading > p,
+.horizontal-experience.motion-ready .horizontal-panel.is-active .selected-work-heading > p,
+.horizontal-experience.motion-ready .horizontal-panel.is-active .contact-overline,
+.horizontal-experience.motion-ready .horizontal-panel.is-active .contact-content > p,
+.horizontal-experience.motion-ready .horizontal-panel.is-active .contact-main-link {
+  animation: vela-enter-up .8s cubic-bezier(.2,.72,.2,1) both;
+}
+.horizontal-experience.motion-ready .horizontal-panel.is-active h2 { animation-delay: 90ms; }
+.horizontal-experience.motion-ready .horizontal-panel.is-active .portals-heading > p,
+.horizontal-experience.motion-ready .horizontal-panel.is-active .selected-work-heading > p,
+.horizontal-experience.motion-ready .horizontal-panel.is-active .contact-content > p { animation-delay: 170ms; }
+.horizontal-experience.motion-ready .horizontal-panel.is-active .contact-main-link { animation-delay: 260ms; }
+
+.horizontal-experience.motion-ready .horizontal-panel.is-active .portal-card,
+.horizontal-experience.motion-ready .horizontal-panel.is-active .work-card {
+  animation: vela-enter-up .75s cubic-bezier(.2,.72,.2,1) both;
+}
+.horizontal-experience.motion-ready .horizontal-panel.is-active .portal-card:nth-child(2),
+.horizontal-experience.motion-ready .horizontal-panel.is-active .work-card:nth-child(2) { animation-delay: 90ms; }
+.horizontal-experience.motion-ready .horizontal-panel.is-active .portal-card:nth-child(3),
+.horizontal-experience.motion-ready .horizontal-panel.is-active .work-card:nth-child(3) { animation-delay: 180ms; }
+.horizontal-experience.motion-ready .horizontal-panel.is-active .portal-card:nth-child(4) { animation-delay: 270ms; }
+
+.horizontal-experience.motion-ready .horizontal-panel--hero.is-active .living-hero-copy > *,
+.horizontal-experience.motion-ready .horizontal-panel--hero.is-active .living-constellation {
+  animation: vela-enter-up .9s cubic-bezier(.2,.72,.2,1) both;
+}
+.horizontal-experience.motion-ready .horizontal-panel--hero.is-active .living-hero-copy > :nth-child(2) { animation-delay: 90ms; }
+.horizontal-experience.motion-ready .horizontal-panel--hero.is-active .living-hero-copy > :nth-child(3) { animation-delay: 170ms; }
+.horizontal-experience.motion-ready .horizontal-panel--hero.is-active .living-hero-copy > :nth-child(4) { animation-delay: 250ms; }
+.horizontal-experience.motion-ready .horizontal-panel--hero.is-active .living-constellation { animation-delay: 180ms; }
+
+.home-intro--violet .intro-orbit--one { animation: vela-orbit-drift 18s ease-in-out infinite; }
+.home-intro--violet .intro-satellite--one { animation: vela-float-gentle 7s ease-in-out infinite; }
+.home-intro--violet .intro-satellite--two { animation: vela-float-gentle 8s ease-in-out -2.5s infinite; }
+.home-intro--violet .intro-core { transition: box-shadow .6s ease, border-color .6s ease; }
+.home-intro--violet .intro-core:hover {
+  border-color: rgba(232,220,255,.9);
+  box-shadow: 0 0 0 13px rgba(180,155,255,.055), 0 0 90px rgba(137,105,220,.4), inset 0 0 42px rgba(195,174,255,.2);
+}
+
+.portal-grid--horizontal .portal-art::before { animation: vela-orbit-drift 16s ease-in-out infinite; }
+.portal-grid--horizontal .portal-art::after { animation: vela-work-orbit 48s linear infinite; }
+.portal-grid--horizontal .portal-art i { animation: vela-line-glow 3.8s ease-in-out infinite; }
+.portal-grid--horizontal .portal-art i:nth-child(2) { animation-delay: -1.2s; }
+.portal-grid--horizontal .portal-art i:nth-child(3) { animation-delay: -2.4s; }
+
+.horizontal-panel.selected-work .work-orbit--a { animation: vela-orbit-drift 17s ease-in-out infinite; }
+.horizontal-panel.selected-work .work-orbit--b { animation: vela-work-orbit 54s linear infinite; }
+.horizontal-panel.selected-work .work-orbit--c { animation: vela-work-orbit 72s linear infinite reverse; }
+.horizontal-panel.selected-work .work-visual-core { transition: box-shadow .6s ease, transform .6s ease; }
+.horizontal-panel.selected-work .work-card:hover .work-visual-core {
+  transform: scale(1.06);
+  box-shadow: 0 0 75px rgba(153,124,224,.34), inset 0 0 35px rgba(153,124,224,.18);
+}
+.horizontal-panel.selected-work .work-art-frame { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.horizontal-panel.selected-work .work-card:hover .work-art-frame { transform: rotate(0deg) scale(1.04); }
+.horizontal-panel.selected-work .church-light { animation: vela-line-glow 6s ease-in-out infinite; }
+
+.horizontal-panel.home-contact .contact-ring--one { animation: vela-orbit-drift 24s ease-in-out infinite; }
+.horizontal-panel.home-contact .contact-ring--two { animation: vela-work-orbit 90s linear infinite; }
+.horizontal-panel.home-contact .contact-ring--three { animation: vela-work-orbit 120s linear infinite reverse; }
+.horizontal-panel.home-contact .contact-star { animation: vela-line-glow 4.5s ease-in-out infinite; }
+.horizontal-panel.home-contact .contact-star--two { animation-delay: -1.5s; }
+.horizontal-panel.home-contact .contact-star--three { animation-delay: -3s; }
+
+@media (hover: none) {
+  .home-intro--violet .intro-core:hover,
+  .horizontal-panel.selected-work .work-card:hover .work-visual-core,
+  .horizontal-panel.selected-work .work-card:hover .work-art-frame { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .horizontal-experience.motion-ready .horizontal-panel *,
+  .horizontal-experience.motion-ready .horizontal-footer-panel *,
+  .home-intro--violet .intro-orbit--one,
+  .home-intro--violet .intro-satellite--one,
+  .home-intro--violet .intro-satellite--two,
+  .portal-grid--horizontal .portal-art::before,
+  .portal-grid--horizontal .portal-art::after,
+  .portal-grid--horizontal .portal-art i,
+  .horizontal-panel.selected-work .work-orbit--a,
+  .horizontal-panel.selected-work .work-orbit--b,
+  .horizontal-panel.selected-work .work-orbit--c,
+  .horizontal-panel.selected-work .church-light,
+  .horizontal-panel.home-contact .contact-ring,
+  .horizontal-panel.home-contact .contact-star {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+  .horizontal-experience.motion-ready .horizontal-panel > .section-wrap,
+  .horizontal-experience.motion-ready .horizontal-panel > .contact-content,
+  .horizontal-experience.motion-ready .horizontal-panel--hero .living-hero-content,
+  .horizontal-experience.motion-ready .horizontal-footer-panel .footer-main,
+  .horizontal-experience.motion-ready .horizontal-footer-panel .footer-bottom {
+    opacity: 1 !important;
+  }
+}
